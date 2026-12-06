@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Finchmoor Studio</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&amp;family=Manrope:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#F6F3ED;color:#191919;font-family:'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.serif{font-family:'Cormorant Garamond','Cormorant',Georgia,serif;font-weight:300}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.wrap{max-width:1440px;margin:0 auto;padding-left:max(24px,5vw);padding-right:max(24px,5vw);box-sizing:border-box}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,32px)}
+.nav-link{font-size:13px;letter-spacing:.04em;padding:12px 0;transition:opacity .4s}
+.nav-link:hover{opacity:.5}
+.nav-links{display:flex;gap:40px;align-items:center}
+.burger{display:none}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 30px;background:#191919;color:#F6F3ED;font-size:13px;font-weight:500;letter-spacing:.06em;border:1px solid #191919;transition:background .5s,color .5s}
+.cta:hover{background:transparent;color:#191919}
+.line{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:13px;font-weight:500;letter-spacing:.06em;background:none;border:0;border-bottom:1px solid #191919;padding:0;cursor:pointer;color:#191919;transition:opacity .4s,border-color .4s}
+.line:hover{opacity:.55}
+.line-sm{min-height:0;padding:4px 0}
+:focus-visible{outline:1px solid #191919;outline-offset:5px}
+.card{display:block;width:100%;padding:0;margin:0;background:none;border:0;cursor:pointer;color:inherit;text-align:left}
+.frame{position:relative;overflow:hidden;max-width:100%}
+.vis{position:absolute;inset:0;transition:transform 1.6s cubic-bezier(.2,.6,.2,1)}
+.card:hover .vis{transform:scale(1.03)}
+.fade{animation:rise 1.6s cubic-bezier(.2,.6,.2,1) both}
+.d1{animation-delay:.15s}.d2{animation-delay:.35s}.d3{animation-delay:.55s}.d4{animation-delay:.8s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero-text{grid-column:1/8;grid-row:1}
+.hero-img{grid-column:9/13;grid-row:1}
+.inset{left:-30%}
+.n-img{grid-column:1/9}.n-meta{grid-column:10/13;align-self:end}
+.v-meta{grid-column:2/6;grid-row:1;align-self:start;padding-top:clamp(0px,4vw,64px)}.v-img{grid-column:7/12;grid-row:1}
+.a-img{grid-column:1/13}.a-meta{grid-column:1/13}
+.m-img{grid-column:3/8;grid-row:1}.m-meta{grid-column:9/12;grid-row:1;align-self:center}
+.det{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,7vw,120px)}
+.svc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,5fr) minmax(0,4fr);gap:clamp(20px,3vw,48px);padding:clamp(32px,4vw,56px) 0;border-top:1px solid #D6CEBF}
+.about{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,112px)}
+.proc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.meta3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.kv{display:grid;grid-template-columns:132px minmax(0,1fr);gap:8px 20px;padding:16px 0;border-top:1px solid #D6CEBF}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+@media (max-width:860px){
+.nav-links,.nav-cta{display:none !important}
+.burger{display:inline-flex}
+.hero-text,.hero-img,.n-img,.n-meta,.v-meta,.v-img,.a-img,.a-meta,.m-img,.m-meta{grid-column:1/-1;grid-row:auto}
+.hero-img{margin-top:48px}
+.inset{left:-4%}
+.n-meta,.v-meta,.m-meta{margin-top:20px;padding-top:0}
+.v-img{order:-1}.m-img{order:-1}
+.det,.about,.svc{grid-template-columns:minmax(0,1fr)}
+.proc{grid-template-columns:repeat(2,minmax(0,1fr))}
+.meta3{grid-template-columns:minmax(0,1fr)}
+.kv{grid-template-columns:104px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fade{animation:none}.vis{transition:none}}
+</style>
+</helmet>
+
+<div style="background:#F6F3ED;color:#191919;min-width:0;overflow-x:hidden">
+
+<!-- NAV -->
+<header style="position:sticky;top:0;z-index:20;background:{{navBg}};border-bottom:1px solid {{navBorder}};transition:background .6s,border-color .6s">
+  <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px">
+    <a href="#top" style="font-size:12px;font-weight:600;letter-spacing:.28em;white-space:nowrap">FINCHMOOR<sup style="font-size:8px;margin-left:2px;letter-spacing:0">®</sup> STUDIO</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="nav-link" href="#work">Work</a>
+      <a class="nav-link" href="#services">Services</a>
+      <a class="nav-link" href="#about">About</a>
+      <a class="nav-link" href="#contact">Contact</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:12px">
+      <a class="line nav-cta" href="#contact">Start a project ↗</a>
+      <button class="burger" aria-label="Open menu" aria-expanded="{{menuOpen}}" onClick="{{toggleMenu}}" style="align-items:center;justify-content:center;width:44px;height:44px;background:none;border:1px solid #D6CEBF;cursor:pointer;color:#191919">
+        <svg width="18" height="8" viewBox="0 0 18 8" fill="none" stroke="#191919" stroke-width="1" aria-hidden="true"><path d="M0 .5h18M0 7.5h18"></path></svg>
+      </button>
+    </div>
+  </div>
+  <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+    <div style="background:#F6F3ED;border-top:1px solid #D6CEBF">
+      <div class="wrap" style="display:flex;flex-direction:column;padding-top:12px;padding-bottom:32px">
+        <a href="#work" onClick="{{closeMenu}}" class="serif" style="font-size:44px;padding:8px 0;border-bottom:1px solid #D6CEBF">Work</a>
+        <a href="#services" onClick="{{closeMenu}}" class="serif" style="font-size:44px;padding:8px 0;border-bottom:1px solid #D6CEBF">Services</a>
+        <a href="#about" onClick="{{closeMenu}}" class="serif" style="font-size:44px;padding:8px 0;border-bottom:1px solid #D6CEBF">About</a>
+        <a href="#contact" onClick="{{closeMenu}}" class="serif" style="font-size:44px;padding:8px 0;border-bottom:1px solid #D6CEBF">Contact</a>
+        <a class="cta" href="#contact" onClick="{{closeMenu}}" style="margin-top:28px;align-self:flex-start">Start a project ↗</a>
+      </div>
+    </div>
+  </sc-if>
+</header>
+
+<!-- HERO -->
+<section id="top" style="padding:clamp(40px,6vw,96px) 0 clamp(56px,7vw,112px)">
+  <div class="wrap">
+    <div class="g12" style="align-items:start">
+      <div class="hero-text" style="min-width:0">
+        <div class="fade d1" style="display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center">
+          <span class="mono" style="color:#6F665B">Independent creative studio</span>
+          <span class="mono" style="display:inline-flex;align-items:center;gap:10px"><span style="width:6px;height:6px;border-radius:50%;background:#A68A60;display:inline-block"></span>Available for select projects</span>
+        </div>
+        <h1 class="serif fade d2" style="margin:clamp(40px,6vw,88px) 0 0;font-weight:300;font-size:clamp(54px,8.2vw,132px);line-height:.94;letter-spacing:-.02em;text-wrap:balance">Digital presence, <em style="font-weight:300">thoughtfully</em> elevated.</h1>
+        <div class="fade d3" style="margin-top:clamp(40px,6vw,96px);max-width:460px">
+          <p style="margin:0;font-size:16px;line-height:1.75;color:#191919">Independent creative studio crafting refined websites and distinctive identities for ambitious businesses.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;margin-top:36px">
+            <a class="cta" href="#contact">Start a project ↗</a>
+            <a class="line" href="#work">Explore our work ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-img fade d4" style="min-width:0">
+        <div style="position:relative">
+          <div class="frame" style="aspect-ratio:3/4;background:#EBE6DC">
+            <div class="vis" style="transition:none">
+              <div style="position:absolute;left:12%;top:7%;width:44%;height:58%;background:#F6F3ED"></div>
+              <div style="position:absolute;left:0;bottom:0;width:100%;height:30%;background:#DDD5C6;border-top:1px solid #CFC5B3"></div>
+              <div style="position:absolute;left:58%;bottom:24%;width:22%;height:3.4%;border-radius:50%;background:#191919;opacity:.14"></div>
+              <div style="position:absolute;left:61%;bottom:27%;width:16%;height:30%;background:#191919;border-radius:44% 44% 4px 4px / 22% 22% 4px 4px"></div>
+              <div style="position:absolute;left:66.5%;bottom:56%;width:5%;height:9%;background:#191919"></div>
+              <div style="position:absolute;left:65%;bottom:64.5%;width:8%;height:1.6%;background:#191919;border-radius:2px"></div>
+              <div style="position:absolute;left:32%;bottom:26%;width:15%;aspect-ratio:1/1;border-radius:50%;background:#FFFFFF;box-shadow:0 10px 22px rgba(25,25,25,.12)"></div>
+              <div style="position:absolute;left:39%;bottom:44%;width:1.6%;aspect-ratio:1/1;border-radius:50%;background:#A68A60"></div>
+            </div>
+          </div>
+          <div class="inset" style="position:absolute;bottom:-7%;width:44%;max-width:100%">
+            <div class="frame" style="aspect-ratio:1/1;background:#A69B8C;border:6px solid #F6F3ED;box-sizing:border-box">
+              <div style="position:absolute;left:22%;top:22%;width:56%;aspect-ratio:1/1;border-radius:50%;background:#EBE6DC"></div>
+              <div style="position:absolute;left:34%;top:34%;width:32%;aspect-ratio:1/1;border-radius:50%;background:#191919"></div>
+            </div>
+          </div>
+          <div class="mono" style="margin-top:14px;color:#6F665B;text-align:right;font-size:10px">Fig. 01 — Studio still life</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="meta3" style="margin-top:clamp(56px,8vw,128px);padding-top:20px;border-top:1px solid #D6CEBF">
+      <div><div class="mono" style="color:#6F665B">Studio</div><div style="margin-top:10px;font-size:14px;line-height:1.6">Remote, working worldwide from India</div></div>
+      <div><div class="mono" style="color:#6F665B">Hours</div><div style="margin-top:10px;font-size:14px;line-height:1.6">IST (UTC+5:30), with overlap for UK, UAE and US East</div></div>
+      <div><div class="mono" style="color:#6F665B">Portfolio</div><div style="margin-top:10px;font-size:14px;line-height:1.6">Four self-initiated concept projects, 2026</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work" style="padding:clamp(40px,6vw,96px) 0 clamp(64px,9vw,144px)">
+  <div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #191919;padding-top:18px">
+      <span class="mono">Selected work</span>
+      <span class="mono" style="color:#6F665B">Concept projects — 2026</span>
+    </div>
+    <div class="g12" style="margin-top:clamp(32px,5vw,72px);align-items:end">
+      <h2 class="serif" style="grid-column:1/9;margin:0;font-weight:300;font-size:clamp(56px,10vw,168px);line-height:.9;letter-spacing:-.025em">Selected <em>work.</em></h2>
+      <p style="grid-column:10/13;margin:0;font-size:15px;line-height:1.75;color:#6F665B;min-width:0">A collection of digital experiences and visual identities created with purpose. All four are self-initiated concepts, shown to demonstrate our approach, not work for real clients.</p>
+    </div>
+
+    <!-- 01 NOIR -->
+    <div class="g12" style="margin-top:clamp(56px,8vw,128px);align-items:end">
+      <div class="n-img" style="min-width:0">
+        <button class="card" onClick="{{pickNoir}}" aria-label="View details for Noir Coffee, concept project">
+          <div class="frame" style="aspect-ratio:16/10;background:#CFC6B8">
+            <div class="vis">
+              <div style="position:absolute;left:46%;top:50%;width:36%;aspect-ratio:1/1;transform:translate(-44%,-46%);border-radius:50%;background:#191919;opacity:.16"></div>
+              <div style="position:absolute;left:46%;top:50%;width:34%;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;background:#EBE6DC"></div>
+              <div style="position:absolute;left:46%;top:50%;width:27%;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;background:#F6F3ED;border:1px solid #D6CEBF;box-sizing:border-box"></div>
+              <div style="position:absolute;left:46%;top:50%;width:21%;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;background:#2A221C"></div>
+              <div style="position:absolute;left:46%;top:50%;width:8%;aspect-ratio:1/1;transform:translate(-50%,-50%) translate(-90%,-70%);border-radius:50%;background:#4A3B30;opacity:.7"></div>
+              <div style="position:absolute;left:66%;top:49%;width:9%;height:3.5%;background:#F6F3ED;border-radius:2px"></div>
+              <div style="position:absolute;left:12%;top:20%;width:6%;aspect-ratio:1/1;border-radius:50%;background:#A68A60;opacity:.9"></div>
+              <div style="position:absolute;left:7%;top:7%" class="mono"><span style="color:#191919;font-size:10px">Noir — Slow mornings</span></div>
+              <div class="serif" style="position:absolute;left:7%;bottom:7%;font-size:clamp(36px,6vw,92px);line-height:.88;color:#191919;font-weight:300">Noir <em>Coffee</em></div>
+            </div>
+          </div>
+        </button>
+      </div>
+      <div class="n-meta" style="min-width:0">
+        <div class="mono" style="color:#A68A60;font-size:10px;letter-spacing:.12em">N° 01 / 04</div>
+        <h3 class="serif" style="margin:12px 0 0;font-size:clamp(32px,3.4vw,52px);line-height:1;font-weight:400">Noir Coffee</h3>
+        <div class="mono" style="margin-top:16px;color:#6F665B;line-height:1.9">Hospitality / Coffee<br>Website · Identity<br>Concept, 2026</div>
+        <div style="margin-top:20px"><button class="line line-sm" onClick="{{pickNoir}}">View project ↗</button></div>
+      </div>
+    </div>
+
+    <!-- 02 VERA -->
+    <div class="g12" style="margin-top:clamp(72px,10vw,176px);align-items:start">
+      <div class="v-meta" style="min-width:0">
+        <div class="mono" style="color:#A68A60;font-size:10px;letter-spacing:.12em">N° 02 / 04</div>
+        <h3 class="serif" style="margin:12px 0 0;font-size:clamp(32px,3.4vw,52px);line-height:1;font-weight:400">Vera Skin</h3>
+        <div class="mono" style="margin-top:16px;color:#6F665B;line-height:1.9">Beauty / Skincare<br>Storefront · Branding<br>Concept, 2026</div>
+        <div style="margin-top:20px"><button class="line line-sm" onClick="{{pickVera}}">View project ↗</button></div>
+      </div>
+      <div class="v-img" style="min-width:0">
+        <button class="card" onClick="{{pickVera}}" aria-label="View details for Vera Skin, concept project">
+          <div class="frame" style="aspect-ratio:4/5;background:#EBE6DC">
+            <div class="vis">
+              <div style="position:absolute;left:18%;top:8%;width:64%;aspect-ratio:1/1;border-radius:50%;background:#F6F3ED"></div>
+              <div style="position:absolute;left:0;bottom:0;width:100%;height:26%;background:#DDD5C6;border-top:1px solid #CFC5B3"></div>
+              <div style="position:absolute;left:24%;bottom:22%;width:56%;height:3%;border-radius:50%;background:#191919;opacity:.12"></div>
+              <div style="position:absolute;left:28%;bottom:24%;width:18%;height:42%;background:#FFFFFF;border-radius:4px;border:1px solid #E4DED2;box-sizing:border-box"></div>
+              <div style="position:absolute;left:33%;bottom:66%;width:8%;height:7%;background:#191919"></div>
+              <div style="position:absolute;left:31%;bottom:36%;width:12%;height:1px;background:#191919;opacity:.5"></div>
+              <div style="position:absolute;left:52%;bottom:24%;width:12%;height:26%;background:#191919;border-radius:3px"></div>
+              <div style="position:absolute;left:54%;bottom:50%;width:8%;height:3%;background:#A69B8C"></div>
+              <div style="position:absolute;left:69%;bottom:24%;width:12%;height:12%;background:#A69B8C;border-radius:3px"></div>
+              <div style="position:absolute;left:8%;top:6%;font-size:clamp(16px,2vw,28px);letter-spacing:.42em;font-weight:500">VERA</div>
+            </div>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- 03 ATELIER -->
+    <div class="g12" style="margin-top:clamp(72px,10vw,176px)">
+      <div class="a-img" style="min-width:0">
+        <button class="card" onClick="{{pickAtelier}}" aria-label="View details for Atelier Form, concept project">
+          <div class="frame" style="aspect-ratio:21/9;background:#D8D1C4">
+            <div class="vis">
+              <div style="position:absolute;left:0;bottom:0;width:100%;height:18%;background:#BFB6A5"></div>
+              <div style="position:absolute;left:8%;top:0;width:22%;height:82%;background:#EBE6DC"></div>
+              <div style="position:absolute;left:30%;top:0;width:34%;height:82%;background:#191919"></div>
+              <div style="position:absolute;left:36%;top:14%;width:3px;height:68%;background:#A68A60"></div>
+              <div style="position:absolute;left:64%;top:22%;width:28%;height:60%;background:#A69B8C"></div>
+              <div style="position:absolute;left:72%;top:0;width:1px;height:82%;background:#191919;opacity:.5"></div>
+              <div style="position:absolute;left:44%;bottom:18%;width:20%;height:5%;background:#F6F3ED;opacity:.9"></div>
+              <div style="position:absolute;left:48%;bottom:23%;width:16%;height:5%;background:#F6F3ED;opacity:.7"></div>
+              <div style="position:absolute;left:52%;bottom:28%;width:12%;height:5%;background:#F6F3ED;opacity:.5"></div>
+              <div class="serif" style="position:absolute;left:9.5%;bottom:22%;font-size:clamp(32px,6vw,96px);line-height:.88;color:#191919;font-weight:300">Atelier <em>Form</em></div>
+            </div>
+          </div>
+        </button>
+      </div>
+      <div class="a-meta" style="min-width:0;margin-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:16px 40px;padding-top:16px;border-top:1px solid #D6CEBF">
+        <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 28px">
+          <span class="mono" style="color:#A68A60;font-size:10px;letter-spacing:.12em">N° 03 / 04</span>
+          <h3 class="serif" style="margin:0;font-size:clamp(32px,3.4vw,52px);line-height:1;font-weight:400">Atelier Form</h3>
+        </div>
+        <span class="mono" style="color:#6F665B">Architecture / Interior Design</span>
+        <span class="mono" style="color:#6F665B">Portfolio website · Graphic</span>
+        <span class="mono" style="color:#6F665B">Concept, 2026</span>
+        <button class="line line-sm" onClick="{{pickAtelier}}">View project ↗</button>
+      </div>
+    </div>
+
+    <!-- 04 MONO -->
+    <div class="g12" style="margin-top:clamp(72px,10vw,176px);align-items:center">
+      <div class="m-img" style="min-width:0">
+        <button class="card" onClick="{{pickMono}}" aria-label="View details for Mono Objects, concept project">
+          <div class="frame" style="aspect-ratio:1/1;background:#A69B8C">
+            <div class="vis">
+              <div style="position:absolute;left:0;bottom:0;width:100%;height:30%;background:#8F8475"></div>
+              <div style="position:absolute;left:30%;bottom:25%;width:44%;height:3%;border-radius:50%;background:#191919;opacity:.2"></div>
+              <div style="position:absolute;left:34%;bottom:52%;width:36%;height:7%;background:#EBE6DC;border-radius:50%/60%"></div>
+              <div style="position:absolute;left:38%;bottom:28%;width:2.2%;height:27%;background:#191919;transform:rotate(7deg)"></div>
+              <div style="position:absolute;left:62%;bottom:28%;width:2.2%;height:27%;background:#191919;transform:rotate(-7deg)"></div>
+              <div style="position:absolute;left:49%;bottom:28%;width:2.2%;height:25%;background:#191919"></div>
+              <div style="position:absolute;left:12%;bottom:30%;width:12%;aspect-ratio:1/1;border-radius:50%;background:#F6F3ED"></div>
+              <div style="position:absolute;left:8%;top:7%;font-size:clamp(16px,2vw,28px);letter-spacing:.3em;font-weight:600;color:#191919">MONO</div>
+            </div>
+          </div>
+        </button>
+      </div>
+      <div class="m-meta" style="min-width:0">
+        <div class="mono" style="color:#A68A60;font-size:10px;letter-spacing:.12em">N° 04 / 04</div>
+        <h3 class="serif" style="margin:12px 0 0;font-size:clamp(32px,3.4vw,52px);line-height:1;font-weight:400">Mono Objects</h3>
+        <div class="mono" style="margin-top:16px;color:#6F665B;line-height:1.9">Furniture / Lifestyle<br>Identity · Showcase website<br>Concept, 2026</div>
+        <div style="margin-top:20px"><button class="line line-sm" onClick="{{pickMono}}">View project ↗</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT DETAIL -->
+<section id="project" style="background:#EBE6DC;padding:clamp(56px,7vw,112px) 0">
+  <div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #191919;padding-top:18px">
+      <span class="mono">Project details</span>
+      <span class="mono" style="color:#6F665B">Choose a project above to change</span>
+    </div>
+    <div class="det" style="margin-top:clamp(32px,5vw,72px)">
+      <div style="min-width:0">
+        <div class="mono" style="color:#6F665B">N° {{sel.num}} / 04 · Concept · {{sel.year}}</div>
+        <h3 class="serif" style="margin:20px 0 0;font-weight:300;font-size:clamp(52px,8vw,128px);line-height:.92;letter-spacing:-.02em">{{sel.name}}</h3>
+        <p style="margin:32px 0 0;font-size:17px;line-height:1.75;max-width:460px">{{sel.desc}}</p>
+      </div>
+      <div style="min-width:0;display:flex;flex-direction:column;align-self:end">
+        <div class="kv"><span class="mono" style="color:#6F665B">Industry</span><span style="font-size:15px;line-height:1.6">{{sel.industry}}</span></div>
+        <div class="kv"><span class="mono" style="color:#6F665B">Services</span><span style="font-size:15px;line-height:1.6">{{sel.servicesLong}}</span></div>
+        <div class="kv"><span class="mono" style="color:#6F665B">Direction</span><span style="font-size:15px;line-height:1.6">{{sel.direction}}</span></div>
+        <div class="kv" style="border-bottom:1px solid #D6CEBF"><span class="mono" style="color:#6F665B">Status</span><span style="font-size:15px;line-height:1.6">Self-initiated concept. No client, no results claimed.</span></div>
+        <div style="margin-top:32px"><a class="cta" href="#contact">Start a project like this ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" style="padding:clamp(72px,10vw,160px) 0 clamp(56px,7vw,112px)">
+  <div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #191919;padding-top:18px">
+      <span class="mono">Services</span>
+      <span class="mono" style="color:#6F665B">Three disciplines, one studio</span>
+    </div>
+    <h2 class="serif" style="margin:clamp(32px,5vw,72px) 0 0;font-weight:300;font-size:clamp(44px,7vw,112px);line-height:.96;letter-spacing:-.02em;max-width:14ch;text-wrap:balance">Everything your business needs to <em>show up</em> better.</h2>
+
+    <div style="margin-top:clamp(56px,8vw,128px)">
+      <sc-for list="{{services}}" as="s" hint-placeholder-count="3">
+        <div class="svc">
+          <div class="serif" style="font-style:italic;font-size:clamp(28px,3vw,44px);line-height:1;color:#A68A60">{{s.num}}</div>
+          <div style="min-width:0">
+            <h3 class="serif" style="margin:0;font-weight:300;font-size:clamp(34px,4.6vw,72px);line-height:1;letter-spacing:-.015em">{{s.title}}</h3>
+            <p style="margin:24px 0 0;font-size:16px;line-height:1.75;max-width:440px;color:#191919">{{s.desc}}</p>
+          </div>
+          <ul style="margin:0;padding:0;list-style:none;min-width:0;align-self:end">
+            <sc-for list="{{s.items}}" as="d" hint-placeholder-count="5">
+              <li style="padding:11px 0;border-bottom:1px solid #D6CEBF;font-size:14px;letter-spacing:.01em">{{d.label}}</li>
+            </sc-for>
+          </ul>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="margin-top:clamp(48px,6vw,96px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #191919;padding-top:18px">
+      <span class="mono">How we work</span>
+      <span class="mono" style="color:#6F665B">Fixed scope · Clear quotes · Steady updates</span>
+    </div>
+    <div class="proc" style="margin-top:clamp(28px,4vw,56px)">
+      <sc-for list="{{process}}" as="st" hint-placeholder-count="4">
+        <div style="min-width:0">
+          <div class="mono" style="color:#6F665B">{{st.num}}</div>
+          <div class="serif" style="font-size:clamp(30px,3vw,44px);margin-top:14px;line-height:1;font-style:italic">{{st.name}}</div>
+          <p style="margin:14px 0 0;font-size:14px;line-height:1.7;color:#6F665B">{{st.text}}</p>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="padding:clamp(56px,8vw,128px) 0 clamp(72px,10vw,160px)">
+  <div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #191919;padding-top:18px">
+      <span class="mono">About</span>
+      <span class="mono" style="color:#6F665B">Good design. Better business.</span>
+    </div>
+    <p class="serif" style="margin:clamp(32px,5vw,72px) 0 0;font-weight:300;font-size:clamp(34px,5vw,80px);line-height:1.04;letter-spacing:-.015em;max-width:22ch;text-wrap:balance">We build thoughtful digital experiences and <em>distinctive identities</em> for businesses ready to grow.</p>
+    <div class="about" style="margin-top:clamp(48px,7vw,112px)">
+      <p style="margin:0;font-size:15px;line-height:1.85;color:#6F665B;min-width:0">Finchmoor works remotely from India with founders and teams around the world. You work directly with the people designing and building your project, with no handoffs and no account layers. Quality design should not be reserved for companies with large budgets, so we keep scope focused and pricing accessible.</p>
+      <div style="min-width:0">
+        <sc-for list="{{principles}}" as="pr" hint-placeholder-count="4">
+          <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:20px;padding:20px 0;border-top:1px solid #D6CEBF">
+            <div class="serif" style="font-style:italic;font-size:clamp(24px,2.2vw,32px);line-height:1.1">{{pr.label}}</div>
+            <div style="font-size:15px;line-height:1.7">{{pr.text}}</div>
+          </div>
+        </sc-for>
+        <div style="border-top:1px solid #D6CEBF"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:#EBE6DC;padding:clamp(72px,10vw,160px) 0">
+  <div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #191919;padding-top:18px">
+      <span class="mono">Contact</span>
+      <span class="mono" style="display:inline-flex;align-items:center;gap:10px"><span style="width:6px;height:6px;border-radius:50%;background:#A68A60;display:inline-block"></span>Available for select projects</span>
+    </div>
+    <h2 class="serif" style="margin:clamp(32px,5vw,72px) 0 0;font-weight:300;font-size:clamp(52px,9vw,148px);line-height:.92;letter-spacing:-.025em;max-width:11ch;text-wrap:balance">Let's make something <em>worth</em> showing.</h2>
+    <div class="det" style="margin-top:clamp(48px,7vw,112px)">
+      <div style="min-width:0">
+        <div class="mono" style="color:#6F665B">Write to us</div>
+        <div class="serif" style="margin-top:12px;font-size:clamp(30px,3.6vw,52px);line-height:1.05;word-break:break-word">Finchmoor8@gmail.com</div>
+        <div style="margin-top:32px"><a class="cta" href="#contact">Start a project ↗</a></div>
+        <p style="margin:24px 0 0;font-size:14px;color:#6F665B;line-height:1.7;max-width:380px">We reply within 6hrs. Working hours are IST (UTC+5:30).</p>
+      </div>
+      <div style="min-width:0">
+        <div class="mono" style="color:#6F665B;margin-bottom:12px">What to include</div>
+        <div style="padding:16px 0;border-top:1px solid #191919;font-size:15px">Your business and who it serves</div>
+        <div style="padding:16px 0;border-top:1px solid #D6CEBF;font-size:15px">What you need: website, identity, graphics, or all three</div>
+        <div style="padding:16px 0;border-top:1px solid #D6CEBF;font-size:15px">A rough budget and timeline</div>
+        <div style="padding:16px 0;border-top:1px solid #D6CEBF;border-bottom:1px solid #D6CEBF;font-size:15px">Links to anything you admire, or want to move away from</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#191919;color:#F6F3ED;padding:clamp(48px,6vw,96px) 0 32px">
+  <div class="wrap">
+    <div class="serif" style="font-size:clamp(52px,13vw,208px);line-height:.88;letter-spacing:-.02em;font-weight:300">Finchmoor<sup style="font-size:.14em;vertical-align:top;margin-left:.2em;font-family:'Manrope',sans-serif">®</sup></div>
+    <div style="width:48px;height:1px;background:#A68A60;margin-top:clamp(32px,5vw,72px)"></div>
+    <div class="foot" style="margin-top:24px">
+      <span class="mono" style="color:#A69B8C">Small businesses. Big digital presence.</span>
+      <nav style="display:flex;flex-wrap:wrap;gap:8px 28px" aria-label="Footer">
+        <a class="mono" href="#work" style="padding:8px 0">Work</a>
+        <a class="mono" href="#services" style="padding:8px 0">Services</a>
+        <a class="mono" href="#about" style="padding:8px 0">About</a>
+        <a class="mono" href="#contact" style="padding:8px 0">Contact</a>
+      </nav>
+      <span class="mono" style="color:#A69B8C;padding:8px 0">© 2026 Finchmoor Studio</span>
+    </div>
+  </div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { menuOpen: false, scrolled: false, selected: 'noir' };
+    this.onScroll = () => {
+      const y = window.scrollY || (document.scrollingElement && document.scrollingElement.scrollTop) || 0;
+      const s = y > 24;
+      if (s !== this.state.scrolled) this.setState({ scrolled: s });
+    };
+  }
+  componentDidMount() {
+    try { window.addEventListener('scroll', this.onScroll, { passive: true }); } catch (e) {}
+  }
+  componentWillUnmount() {
+    try { window.removeEventListener('scroll', this.onScroll); } catch (e) {}
+  }
+  pick(id) {
+    this.setState({ selected: id });
+    try { const el = document.getElementById('project'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  }
+  renderVals() {
+    const st = this.state;
+    const all = {
+      noir: { num: '01', name: 'Noir Coffee', industry: 'Hospitality / Coffee', servicesLong: 'Website design and development, brand identity, packaging graphics', year: '2026',
+        desc: 'A premium digital experience for an independent specialty coffee brand.',
+        direction: 'Warm editorial photography, sophisticated typography, minimalist layout.' },
+      vera: { num: '02', name: 'Vera Skin', industry: 'Beauty / Skincare', servicesLong: 'Storefront design and development, brand identity, product page system', year: '2026',
+        desc: 'A refined digital storefront for a modern skincare company.',
+        direction: 'Clean product photography, elegant layouts, premium branding.' },
+      atelier: { num: '03', name: 'Atelier Form', industry: 'Architecture / Interior Design', servicesLong: 'Portfolio website design and development, project layouts, graphic system', year: '2026',
+        desc: 'A portfolio website for an independent architecture and interior studio.',
+        direction: 'Architectural photography, minimalist grid, expressive typography.' },
+      mono: { num: '04', name: 'Mono Objects', industry: 'Furniture / Lifestyle', servicesLong: 'Brand identity, product showcase website, catalogue graphics', year: '2026',
+        desc: 'A digital identity and product showcase for a contemporary furniture brand.',
+        direction: 'Minimal product photography, neutral colors, strong composition.' }
+    };
+    return {
+      menuOpen: st.menuOpen,
+      toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      navBg: (st.scrolled || st.menuOpen) ? 'rgba(246,243,237,0.95)' : '#F6F3ED',
+      navBorder: (st.scrolled || st.menuOpen) ? '#D6CEBF' : 'transparent',
+      pickNoir: () => this.pick('noir'),
+      pickVera: () => this.pick('vera'),
+      pickAtelier: () => this.pick('atelier'),
+      pickMono: () => this.pick('mono'),
+      sel: all[st.selected] || all.noir,
+      services: [
+        { num: '01', title: 'Website Design & Development', desc: 'Websites that combine thoughtful design, intuitive experiences, and reliable development.',
+          items: [{label:'Business websites'},{label:'Landing pages'},{label:'Portfolio websites'},{label:'Responsive web design'},{label:'Website redesigns'}] },
+        { num: '02', title: 'Brand Identity', desc: 'Identities with a clear point of view, built to look consistent from a business card to a homepage.',
+          items: [{label:'Logo design'},{label:'Visual identity systems'},{label:'Typography and color'},{label:'Brand guidelines'},{label:'Brand refreshes'}] },
+        { num: '03', title: 'Graphic Design', desc: 'Considered graphics that carry your brand across the places customers actually meet it.',
+          items: [{label:'Social media graphics'},{label:'Marketing collateral'},{label:'Presentation decks'},{label:'Packaging and labels'},{label:'Print-ready artwork'}] }
+      ],
+      process: [
+        { num: '01', name: 'Discover', text: 'A short call and brief to understand your business, audience, and goals.' },
+        { num: '02', name: 'Design', text: 'Direction first, then full designs, reviewed with you at each stage.' },
+        { num: '03', name: 'Build', text: 'Clean, fast, responsive development, tested across devices.' },
+        { num: '04', name: 'Launch', text: 'Go live, hand over files and guidance, and stay available afterward.' }
+      ],
+      principles: [
+        { label: 'Independent', text: 'A small studio with direct access to the people doing the work.' },
+        { label: 'Considered', text: 'Every spacing, word, and interaction is decided, not defaulted.' },
+        { label: 'Accessible', text: 'Clear scopes and fair pricing, so good design is within reach.' },
+        { label: 'Reliable', text: 'Honest timelines, steady communication, and work delivered when promised.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
