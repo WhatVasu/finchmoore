@@ -169,7 +169,7 @@ button{font-family:inherit}
     <!-- 04 MONO -->
     <div class="g12" style="margin-top:clamp(56px,8vw,128px);align-items:center">
       <div class="m-img" style="min-width:0">
-        <button class="card" onClick="{{pickMono}}" aria-label="View details for Furniture Business, concept project">
+      
           <div class="frame" style="aspect-ratio:1/1;background:#A69B8C">
             <div class="vis">
               <!-- LIVE THUMBNAIL: a scaled, non-clickable preview of mono-objects.html. Keep that file in the same folder as this page. -->
@@ -188,7 +188,7 @@ button{font-family:inherit}
     <!-- 01 NOIR -->
     <div class="g12" style="margin-top:clamp(72px,10vw,176px);align-items:end">
       <div class="n-img" style="min-width:0">
-        <button class="card" onClick="{{pickNoir}}" aria-label="View details for Coffee Business, concept project">
+       
           <div class="frame" style="aspect-ratio:16/10;background:#CFC6B8">
             <div class="vis">
               <!-- LIVE THUMBNAIL: a scaled, non-clickable preview of noir-coffee.html. Keep that file in the same folder as this page. -->
@@ -214,7 +214,7 @@ button{font-family:inherit}
         <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:12px 28px"><button class="line line-sm" onClick="{{pickVera}}">View project ↗</button><a class="line line-sm" href="vera-skin.html" target="_blank" rel="noopener">View demo website ↗</a></div>
       </div>
       <div class="v-img" style="min-width:0">
-        <button class="card" onClick="{{pickVera}}" aria-label="View details for Skincare Business, concept project">
+
           <div class="frame" style="aspect-ratio:4/5;background:#EBE6DC">
             <div class="vis">
               <!-- LIVE THUMBNAIL: a scaled, non-clickable preview of vera-skin.html. Keep that file in the same folder as this page. -->
@@ -228,7 +228,7 @@ button{font-family:inherit}
     <!-- 03 ATELIER -->
     <div class="g12" style="margin-top:clamp(72px,10vw,176px)">
       <div class="a-img" style="min-width:0">
-        <button class="card" onClick="{{pickAtelier}}" aria-label="View details for Architecture Business, concept project">
+     
           <div class="frame" style="aspect-ratio:21/9;background:#D8D1C4">
             <div class="vis">
               <!-- LIVE THUMBNAIL: a scaled, non-clickable preview of atelier-form.html. Keep that file in the same folder as this page. -->
@@ -252,29 +252,7 @@ button{font-family:inherit}
   </div>
 </section>
 
-<!-- PROJECT DETAIL -->
-<section id="project" style="background:#EBE6DC;padding:clamp(56px,7vw,112px) 0">
-  <div class="wrap">
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #191919;padding-top:18px">
-      <span class="mono">Project details</span>
-      <span class="mono" style="color:#6F665B">Choose a project above to change</span>
-    </div>
-    <div class="det" style="margin-top:clamp(32px,5vw,72px)">
-      <div style="min-width:0">
-        <div class="mono" style="color:#6F665B">N° {{sel.num}} / 04 · Concept · {{sel.year}}</div>
-        <h3 class="serif" style="margin:20px 0 0;font-weight:300;font-size:clamp(52px,8vw,128px);line-height:.92;letter-spacing:-.02em">{{sel.name}}</h3>
-        <p style="margin:32px 0 0;font-size:17px;line-height:1.75;max-width:460px">{{sel.desc}}</p>
-      </div>
-      <div style="min-width:0;display:flex;flex-direction:column;align-self:end">
-        <div class="kv"><span class="mono" style="color:#6F665B">Industry</span><span style="font-size:15px;line-height:1.6">{{sel.industry}}</span></div>
-        <div class="kv"><span class="mono" style="color:#6F665B">Services</span><span style="font-size:15px;line-height:1.6">{{sel.servicesLong}}</span></div>
-        <div class="kv"><span class="mono" style="color:#6F665B">Direction</span><span style="font-size:15px;line-height:1.6">{{sel.direction}}</span></div>
-        <div class="kv" style="border-bottom:1px solid #D6CEBF"><span class="mono" style="color:#6F665B">Status</span><span style="font-size:15px;line-height:1.6">Self-initiated concept. No client, no results claimed.</span></div>
-        <div style="margin-top:32px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center"><a class="cta" href="{{sel.href}}" target="_blank" rel="noopener">View demo website ↗</a><a class="line" href="#contact">Start a project like this ↗</a></div>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- SERVICES -->
 <section id="services" style="padding:clamp(72px,10vw,160px) 0 clamp(56px,7vw,112px)">
