@@ -54,7 +54,14 @@ button{font-family:inherit}
 .meta3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .kv{display:grid;grid-template-columns:132px minmax(0,1fr);gap:8px 20px;padding:16px 0;border-top:1px solid #D6CEBF}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+.cta-inv{background:#F6F3ED;color:#191919;border-color:#F6F3ED}
+.cta-inv:hover{background:transparent;color:#F6F3ED}
+.price{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+.pkg{display:flex;flex-direction:column;padding:clamp(28px,3.6vw,56px);box-sizing:border-box;min-width:0}
+.biz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(20px,3vw,48px)}
 @media (max-width:860px){
+.price{grid-template-columns:minmax(0,1fr)}
+.biz{grid-template-columns:repeat(2,minmax(0,1fr))}
 .nav-links,.nav-cta{display:none !important}
 .burger{display:inline-flex}
 .hero-text,.hero-img,.n-img,.n-meta,.v-meta,.v-img,.a-img,.a-meta,.m-img,.m-meta{grid-column:1/-1;grid-row:auto}
@@ -80,6 +87,7 @@ button{font-family:inherit}
     <nav class="nav-links" aria-label="Primary">
       <a class="nav-link" href="#work">Work</a>
       <a class="nav-link" href="#services">Services</a>
+      <a class="nav-link" href="#pricing">Pricing</a>
       <a class="nav-link" href="#about">About</a>
       <a class="nav-link" href="#contact">Contact</a>
     </nav>
@@ -95,6 +103,7 @@ button{font-family:inherit}
       <div class="wrap" style="display:flex;flex-direction:column;padding-top:12px;padding-bottom:32px">
         <a href="#work" onClick="{{closeMenu}}" class="serif" style="font-size:44px;padding:8px 0;border-bottom:1px solid #D6CEBF">Work</a>
         <a href="#services" onClick="{{closeMenu}}" class="serif" style="font-size:44px;padding:8px 0;border-bottom:1px solid #D6CEBF">Services</a>
+        <a href="#pricing" onClick="{{closeMenu}}" class="serif" style="font-size:44px;padding:8px 0;border-bottom:1px solid #D6CEBF">Pricing</a>
         <a href="#about" onClick="{{closeMenu}}" class="serif" style="font-size:44px;padding:8px 0;border-bottom:1px solid #D6CEBF">About</a>
         <a href="#contact" onClick="{{closeMenu}}" class="serif" style="font-size:44px;padding:8px 0;border-bottom:1px solid #D6CEBF">Contact</a>
         <a class="cta" href="#contact" onClick="{{closeMenu}}" style="margin-top:28px;align-self:flex-start">Start a project ↗</a>
@@ -114,7 +123,8 @@ button{font-family:inherit}
         </div>
         <h1 class="serif fade d2" style="margin:clamp(40px,6vw,88px) 0 0;font-weight:300;font-size:clamp(54px,8.2vw,132px);line-height:.94;letter-spacing:-.02em;text-wrap:balance">Digital presence, <em style="font-weight:300">thoughtfully</em> elevated.</h1>
         <div class="fade d3" style="margin-top:clamp(40px,6vw,96px);max-width:460px">
-          <p style="margin:0;font-size:16px;line-height:1.75;color:#191919">Independent creative studio crafting refined websites and distinctive identities for ambitious businesses.</p>
+          <p style="margin:0;font-size:16px;line-height:1.75;color:#191919">Custom websites for ambitious local businesses. Refined design, built around how your customers find and contact you.</p>
+          <a class="mono" href="#pricing" style="display:inline-block;margin-top:20px;color:#6F665B;border-bottom:1px solid #D6CEBF;padding-bottom:4px">Your starting investment is $199 ↓</a>
           <div style="display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;margin-top:36px">
             <a class="cta" href="#contact">Start a project ↗</a>
             <a class="line" href="#work">Explore our work ↓</a>
@@ -308,6 +318,57 @@ button{font-family:inherit}
   </div>
 </section>
 
+<!-- PRICING -->
+<section id="pricing" style="background:#EBE6DC;padding:clamp(72px,10vw,160px) 0">
+  <div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #191919;padding-top:18px">
+      <span class="mono">Pricing</span>
+      <span class="mono" style="color:#6F665B">Fixed scope · Priced in USD · Clients worldwide</span>
+    </div>
+    <h2 class="serif" style="margin:clamp(32px,5vw,72px) 0 0;font-weight:300;font-size:clamp(44px,7vw,112px);line-height:.96;letter-spacing:-.02em;max-width:14ch;text-wrap:balance">Custom websites for <em>ambitious</em> local businesses.</h2>
+    <p style="margin:32px 0 0;font-size:16px;line-height:1.75;max-width:520px">Your starting investment is $199. Every website is designed around your business and your customers. Pricing is in US dollars and the same for clients in every country.</p>
+
+    <div class="price" style="margin-top:clamp(40px,6vw,88px)">
+      <sc-for list="{{packages}}" as="p" hint-placeholder-count="2">
+        <div class="pkg" style="background:{{p.bg}};color:{{p.fg}};border:1px solid {{p.border}}">
+          <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <span class="mono" style="color:{{p.muted}}">{{p.num}}</span>
+            <span class="mono" style="color:{{p.accent}}">{{p.tag}}</span>
+          </div>
+          <h3 class="serif" style="margin:28px 0 0;font-weight:300;font-size:clamp(36px,4vw,60px);line-height:1;font-style:italic">{{p.name}}</h3>
+          <div style="margin-top:20px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
+            <span class="serif" style="font-weight:300;font-size:clamp(72px,9vw,136px);line-height:.9;letter-spacing:-.02em">{{p.price}}</span>
+            <span class="mono" style="color:{{p.muted}}">USD</span>
+          </div>
+          <p style="margin:20px 0 0;font-size:15px;line-height:1.7;color:{{p.muted}}">{{p.blurb}}</p>
+          <ul style="margin:32px 0 0;padding:0;list-style:none;flex:1">
+            <sc-for list="{{p.features}}" as="f" hint-placeholder-count="6">
+              <li style="padding:12px 0;border-top:1px solid {{p.line}};font-size:14px;letter-spacing:.01em">{{f.label}}</li>
+            </sc-for>
+            <li style="border-top:1px solid {{p.line}}"></li>
+          </ul>
+          <div style="margin-top:32px"><a class="{{p.btnClass}}" href="#contact">{{p.cta}} ↗</a></div>
+        </div>
+      </sc-for>
+    </div>
+    <p style="margin:28px 0 0;font-size:14px;line-height:1.7;color:#6F665B;max-width:560px">Need more pages, online bookings or an online store? Tell us what you have in mind and we will quote a fixed scope.</p>
+
+    <div style="margin-top:clamp(64px,9vw,144px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #191919;padding-top:18px">
+      <span class="mono">Who we build for</span>
+      <span class="mono" style="color:#6F665B">Local businesses, anywhere in the world</span>
+    </div>
+    <h3 class="serif" style="margin:clamp(28px,4vw,56px) 0 0;font-weight:300;font-size:clamp(34px,5vw,80px);line-height:1.02;letter-spacing:-.015em;max-width:20ch;text-wrap:balance">Businesses that win on <em>trust</em> deserve a site that earns it.</h3>
+    <div class="biz" style="margin-top:clamp(36px,5vw,72px)">
+      <sc-for list="{{businesses}}" as="b" hint-placeholder-count="8">
+        <div style="min-width:0;padding:16px 0 28px;border-top:1px solid #D6CEBF">
+          <div class="mono" style="color:#A68A60;font-size:10px">{{b.num}}</div>
+          <div class="serif" style="margin-top:10px;font-size:clamp(24px,2.4vw,34px);line-height:1.1">{{b.name}}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
 <!-- ABOUT -->
 <section id="about" style="padding:clamp(56px,8vw,128px) 0 clamp(72px,10vw,160px)">
   <div class="wrap">
@@ -350,7 +411,7 @@ button{font-family:inherit}
         <div class="mono" style="color:#6F665B;margin-bottom:12px">What to include</div>
         <div style="padding:16px 0;border-top:1px solid #191919;font-size:15px">Your business and who it serves</div>
         <div style="padding:16px 0;border-top:1px solid #D6CEBF;font-size:15px">What you need: website, identity, graphics, or all three</div>
-        <div style="padding:16px 0;border-top:1px solid #D6CEBF;font-size:15px">A rough budget and timeline</div>
+        <div style="padding:16px 0;border-top:1px solid #D6CEBF;font-size:15px">Which package interests you, and your timeline</div>
         <div style="padding:16px 0;border-top:1px solid #D6CEBF;border-bottom:1px solid #D6CEBF;font-size:15px">Links to anything you admire, or want to move away from</div>
       </div>
     </div>
@@ -367,6 +428,7 @@ button{font-family:inherit}
       <nav style="display:flex;flex-wrap:wrap;gap:8px 28px" aria-label="Footer">
         <a class="mono" href="#work" style="padding:8px 0">Work</a>
         <a class="mono" href="#services" style="padding:8px 0">Services</a>
+        <a class="mono" href="#pricing" style="padding:8px 0">Pricing</a>
         <a class="mono" href="#about" style="padding:8px 0">About</a>
         <a class="mono" href="#contact" style="padding:8px 0">Contact</a>
       </nav>
@@ -425,6 +487,24 @@ class Component extends DCLogic {
       pickAtelier: () => this.pick('atelier'),
       pickMono: () => this.pick('mono'),
       sel: all[st.selected] || all.mono,
+      packages: [
+        { num: 'PACKAGE 01', tag: 'Entry point', name: 'Starter', price: '$199', bg: 'transparent', fg: '#191919', border: '#191919', muted: '#6F665B', accent: '#A68A60', line: '#D6CEBF', btnClass: 'cta', cta: 'Start with Starter',
+          blurb: 'A polished one-page website for a business that needs to look credible and be easy to reach.',
+          features: [{label:'One-page custom website'},{label:'Premium responsive design'},{label:'About, services and contact sections'},{label:'WhatsApp / contact integration'},{label:'Basic SEO'},{label:'One revision'}] },
+        { num: 'PACKAGE 02', tag: 'Most complete', name: 'Professional', price: '$299', bg: '#191919', fg: '#F6F3ED', border: '#191919', muted: '#A69B8C', accent: '#C9AE82', line: '#3A3631', btnClass: 'cta cta-inv', cta: 'Start with Professional',
+          blurb: 'A fuller website for a business with more to show, with a contact form and a map customers can find you on.',
+          features: [{label:'Up to 4 pages'},{label:'Custom premium design'},{label:'Mobile responsive'},{label:'Contact form'},{label:'Google Maps integration'},{label:'Basic SEO'},{label:'Two revision rounds'}] }
+      ],
+      businesses: [
+        { num: '01', name: 'Barbershops and salons' },
+        { num: '02', name: 'Restaurants and cafés' },
+        { num: '03', name: 'Cleaning companies' },
+        { num: '04', name: 'Landscaping businesses' },
+        { num: '05', name: 'Plumbers and electricians' },
+        { num: '06', name: 'Auto detailing businesses' },
+        { num: '07', name: 'Local construction companies' },
+        { num: '08', name: 'Personal trainers' }
+      ],
       services: [
         { num: '01', title: 'Website Design & Development', desc: 'Websites that combine thoughtful design, intuitive experiences, and reliable development.',
           items: [{label:'Business websites'},{label:'Landing pages'},{label:'Portfolio websites'},{label:'Responsive web design'},{label:'Website redesigns'}] },
