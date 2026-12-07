@@ -124,7 +124,7 @@ button{font-family:inherit}
         <h1 class="serif fade d2" style="margin:clamp(40px,6vw,88px) 0 0;font-weight:300;font-size:clamp(54px,8.2vw,132px);line-height:.94;letter-spacing:-.02em;text-wrap:balance">Digital presence, <em style="font-weight:300">thoughtfully</em> elevated.</h1>
         <div class="fade d3" style="margin-top:clamp(40px,6vw,96px);max-width:460px">
           <p style="margin:0;font-size:16px;line-height:1.75;color:#191919">Custom websites for ambitious local businesses. Refined design, built around how your customers find and contact you.</p>
-          <a class="mono" href="#pricing" style="display:inline-block;margin-top:20px;color:#6F665B;border-bottom:1px solid #D6CEBF;padding-bottom:4px">Your starting investment is $199 ↓</a>
+          <a class="mono" href="#pricing" style="display:inline-block;margin-top:20px;color:#6F665B;border-bottom:1px solid #D6CEBF;padding-bottom:4px">Your starting investment is $149 ↓</a>
           <div style="display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;margin-top:36px">
             <a class="cta" href="#contact">Start a project ↗</a>
             <a class="line" href="#work">Explore our work ↓</a>
@@ -304,7 +304,7 @@ button{font-family:inherit}
       <span class="mono" style="color:#6F665B">Fixed scope · Priced in USD · Clients worldwide</span>
     </div>
     <h2 class="serif" style="margin:clamp(32px,5vw,72px) 0 0;font-weight:300;font-size:clamp(44px,7vw,112px);line-height:.96;letter-spacing:-.02em;max-width:14ch;text-wrap:balance">Custom websites for <em>ambitious</em> local businesses.</h2>
-    <p style="margin:32px 0 0;font-size:16px;line-height:1.75;max-width:520px">Your starting investment is $199. Every website is designed around your business and your customers. Pricing is in US dollars and the same for clients in every country.</p>
+    <p style="margin:32px 0 0;font-size:16px;line-height:1.75;max-width:520px">Your starting investment is $149. Every website is designed around your business and your customers. Pricing is in US dollars and the same for clients in every country.</p>
 
     <div class="price" style="margin-top:clamp(40px,6vw,88px)">
       <sc-for list="{{packages}}" as="p" hint-placeholder-count="2">
@@ -466,10 +466,10 @@ class Component extends DCLogic {
       pickMono: () => this.pick('mono'),
       sel: all[st.selected] || all.mono,
       packages: [
-        { num: 'PACKAGE 01', tag: 'Entry point', name: 'Starter', price: '$199', bg: 'transparent', fg: '#191919', border: '#191919', muted: '#6F665B', accent: '#A68A60', line: '#D6CEBF', btnClass: 'cta', cta: 'Start with Starter',
+        { num: 'PACKAGE 01', tag: 'Entry point', name: 'Starter', price: '$149', bg: 'transparent', fg: '#191919', border: '#191919', muted: '#6F665B', accent: '#A68A60', line: '#D6CEBF', btnClass: 'cta', cta: 'Start with Starter',
           blurb: 'A polished one-page website for a business that needs to look credible and be easy to reach.',
           features: [{label:'One-page custom website'},{label:'Premium responsive design'},{label:'About, services and contact sections'},{label:'WhatsApp / contact integration'},{label:'Basic SEO'},{label:'One revision'}] },
-        { num: 'PACKAGE 02', tag: 'Most complete', name: 'Professional', price: '$299', bg: '#191919', fg: '#F6F3ED', border: '#191919', muted: '#A69B8C', accent: '#C9AE82', line: '#3A3631', btnClass: 'cta cta-inv', cta: 'Start with Professional',
+        { num: 'PACKAGE 02', tag: 'Most complete', name: 'Professional', price: '$249', bg: '#191919', fg: '#F6F3ED', border: '#191919', muted: '#A69B8C', accent: '#C9AE82', line: '#3A3631', btnClass: 'cta cta-inv', cta: 'Start with Professional',
           blurb: 'A fuller website for a business with more to show, with a contact form and a map customers can find you on.',
           features: [{label:'Up to 4 pages'},{label:'Custom premium design'},{label:'Mobile responsive'},{label:'Contact form'},{label:'Google Maps integration'},{label:'Basic SEO'},{label:'Two revision rounds'}] }
       ],
