@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noir Coffee</title>
+<meta name="description" content="Noir Coffee is a self-initiated concept project by Finchmoor Studio.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Manrope:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+:root{--bg:#12100E;--bg2:#1A1714;--fg:#EFE8DC;--mut:#A39A8B;--acc:#C0976B;--line:#2E2923;--line2:#4A4238;--ph:#1A1714;--navbg:rgba(18,16,14,.92);--display:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',system-ui,sans-serif}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.6}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input{font-family:inherit}
+.wrap{max-width:1440px;margin:0 auto;padding-left:max(24px,5vw);padding-right:max(24px,5vw)}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.concept{background:var(--fg);color:var(--bg);text-align:center;padding:9px 16px}
+.concept a{text-decoration:underline;text-underline-offset:3px}
+header.nav{position:sticky;top:0;z-index:30;background:var(--navbg);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.brand{font-family:var(--display);font-size:24px;letter-spacing:.02em;white-space:nowrap}
+.links{display:flex;gap:36px}
+.links a{font-size:13px;letter-spacing:.04em;transition:opacity .4s}
+.links a:hover{opacity:.55}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 30px;background:var(--fg);color:var(--bg);border:1px solid var(--fg);font-size:13px;font-weight:500;letter-spacing:.06em;cursor:pointer;transition:background .5s,color .5s}
+.btn:hover{background:transparent;color:var(--fg)}
+.btn.inv{background:var(--bg);color:var(--fg);border-color:var(--bg)}
+.btn.inv:hover{background:transparent;color:var(--bg)}
+.under{display:inline-flex;align-items:center;min-height:44px;font-size:13px;font-weight:500;letter-spacing:.06em;border-bottom:1px solid currentColor;transition:opacity .4s}
+.under:hover{opacity:.55}
+:focus-visible{outline:1px solid currentColor;outline-offset:5px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,96px)}
+.ph{position:relative;overflow:hidden;background:var(--ph)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.8s cubic-bezier(.2,.6,.2,1)}
+.ph:hover img{transform:scale(1.03)}
+.rule{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--fg);padding-top:16px}
+.muted{color:var(--mut)}
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity 1.3s cubic-bezier(.2,.6,.2,1),transform 1.3s cubic-bezier(.2,.6,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+footer.site{border-top:1px solid var(--line);padding:56px 0 40px}
+footer.site .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 40px}
+footer.site p{margin:0;font-size:13px;color:var(--mut);max-width:620px;line-height:1.7}
+footer.site a{text-decoration:underline;text-underline-offset:3px}
+form.sub{display:flex;flex-wrap:wrap;gap:12px;max-width:520px}
+form.sub input{flex:1 1 240px;min-height:48px;padding:0 16px;background:transparent;border:1px solid var(--line2);color:var(--fg);font-size:14px;border-radius:0}
+form.sub input::placeholder{color:var(--mut)}
+.note{margin:12px 0 0;font-size:13px;color:var(--mut);min-height:20px}
+@media (max-width:860px){.links{display:none}.g2{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.ph img{transition:none}}
+
+
+.brand{font-weight:400}
+.serif{font-family:var(--display);font-weight:300}
+.hero{position:relative;min-height:min(92svh,980px);display:flex;align-items:flex-end;background:#14110F;overflow:hidden}
+.hero .bg{position:absolute;inset:0}
+.hero .bg img{width:100%;height:100%;object-fit:cover}
+.hero .bg:after{content:"";position:absolute;inset:0;background:rgba(18,16,14,.52)}
+.hero .in{position:relative;padding-top:120px;padding-bottom:clamp(48px,7vw,104px);width:100%}
+h1.big{margin:20px 0 0;font-family:var(--display);font-weight:300;font-size:clamp(56px,10vw,160px);line-height:.92;letter-spacing:-.02em;max-width:11ch}
+h2.mid{margin:0;font-family:var(--display);font-weight:300;font-size:clamp(40px,6vw,92px);line-height:.98;letter-spacing:-.015em}
+section.s{padding:clamp(72px,10vw,160px) 0}
+.list .item{display:grid;grid-template-columns:minmax(0,.4fr) minmax(0,1.6fr) minmax(0,1.4fr) auto;gap:clamp(16px,3vw,48px);align-items:baseline;padding:28px 0;border-top:1px solid var(--line)}
+.list .item:last-child{border-bottom:1px solid var(--line)}
+.list h3{margin:0;font-family:var(--display);font-weight:300;font-size:clamp(30px,3.6vw,52px);line-height:1}
+.list p{margin:0;font-size:15px;color:var(--mut)}
+.acc{color:var(--acc)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+.steps div{border-top:1px solid var(--line);padding-top:20px}
+.steps h4{margin:12px 0 10px;font-family:var(--display);font-weight:300;font-style:italic;font-size:34px}
+.steps p{margin:0;font-size:15px;color:var(--mut);line-height:1.75}
+.collage{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,2vw,32px);align-items:end}
+@media (max-width:860px){.list .item{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.collage>*{grid-column:1/-1 !important}}
+
+</style>
+</head>
+<body>
+<div class="concept mono" style="font-size:10px">Concept project by <a href="index.html#work">Finchmoor Studio</a> &mdash; not a real business</div>
+<header class="nav"><div class="wrap"><a class="brand" href="#top">Noir Coffee</a><nav class="links" aria-label="Primary"><a href="#coffees">Coffees</a><a href="#craft">Craft</a><a href="#club">Subscription</a></nav><a class="under mono" href="index.html#work" style="font-size:11px">&larr; Portfolio</a></div></header>
+<main id="top">
+<section class="hero"><div class="bg"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=2200" alt="Hand pouring hot water over coffee in a slow, careful brew"></div>
+<div class="wrap in">
+<div class="mono" style="color:var(--acc)">Independent specialty roaster</div>
+<h1 class="big">Slow mornings, <em>properly</em> brewed.</h1>
+<div style="display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;margin-top:44px"><a class="btn inv" href="#coffees">Explore the coffees &darr;</a><a class="under" href="#club">Join the subscription</a></div>
+</div></section>
+
+<section class="s"><div class="wrap">
+<div class="rule"><span class="mono">The idea</span><span class="mono muted">Roasted in small batches</span></div>
+<div class="g2" style="margin-top:clamp(32px,5vw,72px);align-items:start">
+<h2 class="mid reveal">Coffee deserves the same patience as <em>everything worth having.</em></h2>
+<div class="reveal"><p style="margin:0;font-size:17px;line-height:1.8;max-width:520px">Noir roasts a short list of single-origin coffees, each chosen for how it tastes in the cup and how it was grown. We roast light enough to keep the origin, and dark enough to keep the warmth.</p>
+<p style="margin:24px 0 0;font-size:15px;line-height:1.8;color:var(--mut);max-width:520px">Beans leave the roaster fresh, with the roast date on every bag.</p></div>
+</div></div></section>
+
+<section id="coffees" class="s" style="padding-top:0"><div class="wrap">
+<div class="rule"><span class="mono">The coffees</span><span class="mono muted">250g bags &middot; whole bean</span></div>
+<div class="list" style="margin-top:clamp(32px,5vw,72px)">
+<div class="item reveal"><span class="mono acc">01</span><h3>Guji, Ethiopia</h3><p>Washed &middot; Jasmine, peach, bergamot. Bright, tea-like and quiet in the finish.</p><span class="mono">$18</span></div>
+<div class="item reveal"><span class="mono acc">02</span><h3>Huila, Colombia</h3><p>Washed &middot; Red apple, cocoa, brown sugar. A rounded, everyday coffee.</p><span class="mono">$16</span></div>
+<div class="item reveal"><span class="mono acc">03</span><h3>Cerrado, Brazil</h3><p>Natural &middot; Hazelnut, dark chocolate, stewed fruit. Made for espresso.</p><span class="mono">$15</span></div>
+<div class="item reveal"><span class="mono acc">04</span><h3>The Noir Blend</h3><p>Seasonal &middot; Toffee, almond, dried cherry. Our house espresso, built to last all week.</p><span class="mono">$17</span></div>
+</div></div></section>
+
+<section class="s" style="padding-top:0"><div class="wrap">
+<div class="collage">
+<div class="ph reveal" style="grid-column:1/6;aspect-ratio:4/5"><img loading="lazy" src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&q=80&w=1400" alt="Close-up of freshly roasted coffee beans"></div>
+<div style="grid-column:7/13;display:flex;flex-direction:column;gap:clamp(12px,2vw,32px)">
+<div class="ph reveal" style="aspect-ratio:16/10"><img loading="lazy" src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&q=80&w=1400" alt="Hands pouring latte art into a cup"></div>
+<p class="mono muted" style="margin:0">Fig. 02 &mdash; Filter, espresso and everything between</p>
+</div></div></div></section>
+
+<section id="craft" class="s" style="background:var(--bg2)"><div class="wrap">
+<div class="rule"><span class="mono">Craft</span><span class="mono muted">From farm to cup</span></div>
+<h2 class="mid reveal" style="margin-top:clamp(32px,5vw,72px);max-width:14ch">Roast, rest, <em>brew.</em></h2>
+<div class="steps" style="margin-top:clamp(40px,6vw,88px)">
+<div class="reveal"><span class="mono acc">Roast</span><h4>Small and exact</h4><p>Batches of a few kilos, profiled for each origin and tasted before any bag is filled.</p></div>
+<div class="reveal"><span class="mono acc">Rest</span><h4>Given time</h4><p>Coffee needs days to settle after roasting. We hold it until it tastes right, then ship it.</p></div>
+<div class="reveal"><span class="mono acc">Brew</span><h4>Made simple</h4><p>Every bag comes with a recipe card, so a good cup at home is easy to repeat.</p></div>
+</div></div></section>
+
+<section id="club" class="s"><div class="wrap"><div class="g2" style="align-items:center">
+<div class="ph reveal" style="aspect-ratio:4/5"><img loading="lazy" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80&w=1400" alt="Hand holding a latte with foam art"></div>
+<div class="reveal"><div class="mono acc">The Noir subscription</div>
+<h2 class="mid" style="margin-top:16px">A fresh bag, <em>on your schedule.</em></h2>
+<p style="margin:28px 0 0;font-size:16px;line-height:1.8;color:var(--mut);max-width:460px">Choose your coffees and how often they arrive. Pause, skip or change them whenever you like.</p>
+<form class="sub" style="margin-top:32px"><label for="em" class="mono" style="width:100%">Email address</label><input id="em" type="email" placeholder="you@example.com" required><button class="btn" type="submit">Join &nearr;</button></form>
+<p class="note" role="status"></p></div>
+</div></div></section>
+</main>
+<footer class="site"><div class="wrap">
+<div class="row">
+<div><div class="brand">Noir Coffee</div><p style="margin-top:12px">A self-initiated concept project by Finchmoor Studio, made to show our approach to design and development. All names, products and copy are fictional.</p></div>
+<div><p class="mono" style="margin-bottom:8px">Photography</p><p>Pouring coffee by <a href="https://unsplash.com/photos/a-hand-pouring-a-cup-of-coffee-bg7mzs_rM4g" target="_blank" rel="noopener">cafeconcetto</a>; coffee beans by Bernd Dittrich; latte by Esra Af&scedil;ar; latte art by Thom Holmes. Free to use under the <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a>.</p></div>
+</div>
+</div></footer>
+<script>
+document.documentElement.classList.add('js');
+(function(){var els=document.querySelectorAll('.reveal');
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+els.forEach(function(e){io.observe(e)});
+setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},4000);})();
+var f=document.querySelector('form.sub');if(f){f.addEventListener('submit',function(e){e.preventDefault();var n=document.querySelector('.note');if(n)n.textContent='This is a concept page, so nothing was sent. For a real site like this, write to Finchmoor Studio.'})}
+</script>
+</body>
+</html>
